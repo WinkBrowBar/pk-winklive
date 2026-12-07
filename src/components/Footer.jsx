@@ -34,15 +34,18 @@ const PRESS = [
 export default function Footer() {
   return (
     <footer>
-      <div className="flex flex-col items-center gap-5 bg-white px-6 py-6 text-black lg:flex-row lg:gap-12 lg:px-12">
+      <div className="flex flex-col items-center gap-5 overflow-hidden bg-white px-6 py-8 text-black lg:flex-row lg:gap-12 lg:pl-12 lg:pr-0">
         <p className="shrink-0 text-xs font-bold uppercase tracking-[0.3em]">As featured in</p>
-        <ul className="flex flex-1 flex-wrap items-center justify-center gap-x-10 gap-y-5 lg:justify-between">
-          {PRESS.map(([name, file]) => (
-            <li key={name}>
-              <PressLogo name={name} file={file} />
-            </li>
-          ))}
-        </ul>
+        <div className="relative w-full flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          {/* list rendered twice; animation shifts by -50% for a seamless loop */}
+          <ul className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">
+            {[...PRESS, ...PRESS].map(([name, file], i) => (
+              <li key={i} aria-hidden={i >= PRESS.length} className="flex shrink-0 items-center justify-center px-8 lg:px-12">
+                <PressLogo name={name} file={file} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
         <Logo size={64} />

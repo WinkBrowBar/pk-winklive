@@ -5,6 +5,16 @@
   --color-wink-deep: #7fb4e3;
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Allura", cursive;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee { animation: none; }
 }
 
 html { scroll-behavior: smooth; }
