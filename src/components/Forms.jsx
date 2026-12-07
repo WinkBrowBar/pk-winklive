@@ -15,6 +15,9 @@ function validate(form, values) {
       continue
     }
     if (!v) continue
+    if (f.type === 'select' && v === 'Other' && !String(values[`${f.name}Other`] || '').trim()) {
+      errors[`${f.name}Other`] = 'Please specify'
+    }
     if (f.type === 'email' && !EMAIL_RE.test(v)) errors[f.name] = 'Enter a valid email'
     if (f.type === 'tel' && !PHONE_RE.test(v)) errors[f.name] = 'Enter a valid WhatsApp number'
     if (f.type === 'file') {
@@ -104,7 +107,13 @@ function FormPanel({ form }) {
 
     setStatus('sending')
     try {
-      await submitForm(form.id, { ...values, website: honeypot })
+      // "Other" → send the typed text instead
+      const payload = { ...values }
+      for (const f of form.fields) {
+        if (f.type === 'select' && payload[f.name] === 'Other') payload[f.name] = `Other: ${payload[`${f.name}Other`].trim()}`
+        delete payload[`${f.name}Other`]
+      }
+      await submitForm(form.id, { ...payload, website: honeypot })
       setStatus('done')
     } catch (err) {
       console.error(err)
@@ -129,7 +138,15 @@ function FormPanel({ form }) {
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
         {form.fields.map((f) => (
-          <Field key={f.name} f={f} value={values[f.name]} error={errors[f.name]} onChange={onChange} />
+          <Field
+            key={f.name}
+            f={f}
+            value={values[f.name]}
+            error={errors[f.name]}
+            otherValue={values[`${f.name}Other`]}
+            otherError={errors[`${f.name}Other`]}
+            onChange={onChange}
+          />
         ))}
       </div>
 

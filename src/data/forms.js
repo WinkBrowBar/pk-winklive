@@ -9,7 +9,8 @@ const AREAS = [
 ]
 
 const BASE = [
-  { name: 'fullName', label: 'First & Last Name', type: 'text', required: true, autoComplete: 'name' },
+  { name: 'firstName', label: 'First Name', type: 'text', required: true, autoComplete: 'given-name' },
+  { name: 'lastName', label: 'Last Name', type: 'text', required: true, autoComplete: 'family-name' },
   { name: 'whatsapp', label: 'WhatsApp', type: 'tel', required: true, placeholder: '+92 3XX XXXXXXX', autoComplete: 'tel' },
   { name: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
 ]

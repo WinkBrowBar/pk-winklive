@@ -1,4 +1,4 @@
-export default function Field({ f, value, error, onChange }) {
+export default function Field({ f, value, error, onChange, otherValue, otherError }) {
   const id = `f-${f.name}`
   const err = error && <p className="mt-1.5 text-xs text-red-400">{error}</p>
 
@@ -35,6 +35,19 @@ export default function Field({ f, value, error, onChange }) {
           {f.options.map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
         {err}
+        {value === 'Other' && (
+          <>
+            <input
+              type="text"
+              className="field mt-3"
+              placeholder="Please specify"
+              value={otherValue || ''}
+              onChange={(e) => onChange(`${f.name}Other`, e.target.value)}
+              autoFocus
+            />
+            {otherError && <p className="mt-1.5 text-xs text-red-400">{otherError}</p>}
+          </>
+        )}
       </div>
     )
   }
