@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Logo from './Logo'
 
-// Falls back to serif text if the image fails to load
+// Falls back to serif text if the image file is missing
 function PressLogo({ name, file }) {
   const [failed, setFailed] = useState(false)
   if (failed) return <span className="font-serif text-sm italic text-black/70">{name}</span>
@@ -11,7 +11,7 @@ function PressLogo({ name, file }) {
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-6 w-auto max-w-[120px] object-contain sm:h-8"
+      className="h-[48px] w-[110px] shrink-0 scale-[1.3] object-contain sm:h-[52px] sm:w-[140px] lg:h-[48px] lg:w-[160px] lg:scale-[1.65]"
     />
   )
 }
