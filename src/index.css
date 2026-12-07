@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wink: #a9cff0;
+  --color-wink-deep: #7fb4e3;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Allura", cursive;
+}
+
+html { scroll-behavior: smooth; }
+body { @apply bg-black text-white antialiased; }
+
+.field {
+  @apply w-full rounded-none border border-white/25 bg-transparent px-4 py-3 text-sm text-white
+         placeholder:text-white/40 outline-none transition focus:border-wink;
+}
+select.field option { @apply bg-black text-white; }
+.label { @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/70; }
+.btn {
+  @apply inline-flex items-center justify-center bg-wink px-8 py-4 text-xs font-bold uppercase tracking-[0.2em]
+         text-black transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-50;
+}
