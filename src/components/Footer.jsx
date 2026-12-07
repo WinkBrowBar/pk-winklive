@@ -11,7 +11,7 @@ function PressLogo({ name, file }) {
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className="h-[48px] w-[110px] shrink-0 scale-[1.3] object-contain sm:h-[52px] sm:w-[140px] lg:h-[48px] lg:w-[160px] lg:scale-[1.65]"
+      className="h-[36px] w-[90px] shrink-0 object-contain sm:h-[52px] sm:w-[140px] sm:scale-[1.3] lg:h-[48px] lg:w-[160px] lg:scale-[1.65]"
     />
   )
 }
@@ -40,7 +40,7 @@ export default function Footer() {
           {/* list rendered twice; animation shifts by -50% for a seamless loop */}
           <ul className="flex w-max animate-marquee items-center hover:[animation-play-state:paused]">
             {[...PRESS, ...PRESS].map(([name, file], i) => (
-              <li key={i} aria-hidden={i >= PRESS.length} className="flex shrink-0 items-center justify-center px-8 lg:px-12">
+              <li key={i} aria-hidden={i >= PRESS.length} className="flex shrink-0 items-center justify-center px-5 sm:px-8 lg:px-12">
                 <PressLogo name={name} file={file} />
               </li>
             ))}
@@ -49,7 +49,7 @@ export default function Footer() {
       </div>
       <div className="flex flex-col items-center gap-4 px-6 py-12 text-center">
         <Logo size={64} />
-        <p className="text-[11px] uppercase tracking-[0.25em] text-white/50">Wink Brow Bar · New York → Islamabad</p>
+        <p className="text-[10px] uppercase tracking-[0.15em] text-white/50 sm:text-[11px] sm:tracking-[0.25em]">Wink Brow Bar · New York → Islamabad</p>
         <a href="https://winkbrowbar.com" className="text-xs text-white/60 underline-offset-4 hover:text-wink hover:underline">
           winkbrowbar.com
         </a>

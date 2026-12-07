@@ -21,10 +21,10 @@ export default function Hero() {
       </p>
       <span className="my-10 block h-px w-24 bg-wink" />
       <p className="text-xl font-bold uppercase tracking-wider sm:text-2xl">Be part of the story</p>
-      <nav className="mt-10 flex flex-wrap justify-center gap-x-3 gap-y-2 text-xs font-bold uppercase tracking-[0.2em]">
+      <nav className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 text-xs font-bold uppercase tracking-[0.2em] sm:flex sm:flex-wrap sm:justify-center sm:gap-x-3 sm:gap-y-2">
         {LINKS.map(([label, href], i) => (
-          <span key={label} className="flex items-center gap-3">
-            {i > 0 && <span className="text-white/40">-</span>}
+          <span key={label} className="flex items-center justify-center gap-3">
+            {i > 0 && <span className="hidden text-white/40 sm:inline">-</span>}
             <a href={href} className="transition hover:text-wink">{label}</a>
           </span>
         ))}

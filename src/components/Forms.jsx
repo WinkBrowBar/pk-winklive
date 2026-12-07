@@ -69,7 +69,7 @@ export default function Forms() {
               role="tab"
               aria-selected={active === f.id}
               onClick={() => select(f.id)}
-              className={`px-2 py-4 text-[10px] font-bold uppercase tracking-[0.18em] transition sm:text-xs ${
+              className={`px-1 py-4 text-[9px] font-bold uppercase tracking-[0.06em] transition sm:px-2 sm:text-xs sm:tracking-[0.18em] ${
                 active === f.id ? 'bg-wink text-black' : 'text-white/70 hover:text-white'
               }`}
             >
